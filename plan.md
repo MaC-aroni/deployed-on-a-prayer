@@ -12,6 +12,8 @@ differently**. Keep it short; link to the docs instead of repeating them.
 
 | | |
 |---|---|
+| Product | **Macaroni**: "Anything to cloud, as reviewed code". Migration is one use case; see the top of [`AGENTS.md`](AGENTS.md) |
+| Website | https://mac-aroni.com (landing page; clickable console demo at `/try`), Fly app `mac-migration-as-code` |
 | Repo | https://github.com/MaC-aroni/deployed-on-a-prayer (public, org `MaC-aroni`) |
 | Live app | https://deployed-on-a-prayer.fly.dev: the MaC console at `/`. Anyone can watch; the buttons need **Sign in with GitHub** and write access to this repo. Real AWS, Jira and Confluence behind it. Run history on the Fly volume `mac_data` |
 | Stack | FastAPI backend (`backend/`), React + Vite frontend (`frontend/`), one Fly.io app |
@@ -31,6 +33,21 @@ differently**. Keep it short; link to the docs instead of repeating them.
 ---
 
 ## Entries
+
+### 2026-12-17: The product is Macaroni, "anything to cloud" (ob1-can-obi, with Claude Code)
+
+#### What changed
+- The product's name is **Macaroni**, with the line "Anything to cloud, as reviewed code". It's not
+  branded "Migration as Code" any more: a pipeline is a reviewed sequence of code across repos, so it
+  covers new infrastructure, new services end to end and setup work as much as migrations.
+  `AGENTS.md` now opens with what the product is and which identifiers keep their names.
+- The website https://mac-aroni.com says this, with a clickable demo of the console at `/try`.
+
+#### What you need to do
+- **Everyone:** in copy, UI text, docs, prompts and pitches, say Macaroni and "pipeline", and use
+  "migration" only for the migration use case. Don't rename identifiers (`MaC-aroni`, `backend/mac/`,
+  `/api/mac`, `migration.yaml`, `mac/v0.x`, `mac-migrations`).
+
 
 ### 2026-11-08: Every merge to main deploys, without waiting (ob1-can-obi, with Claude Code)
 
