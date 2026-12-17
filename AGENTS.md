@@ -1,5 +1,37 @@
 # deployed-on-a-prayer: notes for coding agents
 
+## What the product is: Macaroni (read this first)
+
+**Macaroni** is the product's name, and its line is **"Anything to cloud, as reviewed code."**
+It started as "MaC, Migration as Code", but migration is only one thing it does, so don't
+describe or brand it as a migration tool.
+
+What it is, underneath: **a reviewed sequence of code run across different repos**, planned by
+agents and executed by a deterministic runner. A pipeline is a list of steps (checks, scripts,
+Terraform, data moves), each pinned to a reviewed commit in its own repo. Build checks it,
+Rehearse runs all of it in a rehearsal environment and undoes it (and proves the undo), Deploy
+runs exactly the rehearsed commits in production. Whatever that sequence builds, it gets the
+same guarantees. So the use cases include, equally:
+
+- migrating a service (the demo: ClaimsAdjudicationService from on-prem Oracle to AWS),
+- standing up infrastructure on its own (networks, databases, queues, roles),
+- launching a new service end to end (infra, code, deploy, access, smoke tests across repos),
+- setting things up: IAM, tool access, service-to-service integrations.
+
+When you write product copy, docs, UI text, prompts or pitches, say "Macaroni" and "pipeline"
+and lead with "anything to cloud". Use "migration" only for a migration use case.
+
+**Names that stay as they are** (they're identifiers, renaming them breaks things): the GitHub
+org `MaC-aroni`, the Python package `backend/mac/`, the API prefix `/api/mac`, the spec file
+`migration.yaml` and `apiVersion: mac/v0.x`, the `mac-migrations` repo, CLI `mise run mac ...`.
+`MAC.md` and the design doc are hackathon-era context: their technical decisions still hold,
+their "Migration as Code" framing doesn't.
+
+**Website:** https://mac-aroni.com (landing page and a clickable demo of this console at
+`/try`, running on recorded runs in the browser). It's hosted on Fly as the app
+`mac-migration-as-code`, separate from this repo.
+
+
 Hackathon project: FastAPI backend in `backend/`, React + Vite frontend in `frontend/`.
 Prod is one Fly.io app at https://deployed-on-a-prayer.fly.dev: FastAPI serves `/api` and the
 built frontend (see `Dockerfile`, `fly.toml`). Locally, `mise run dev` runs the frontend
